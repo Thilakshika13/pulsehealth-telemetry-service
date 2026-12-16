@@ -1,0 +1,24 @@
+﻿server:
+  port: 8082
+
+spring:
+  application:
+    name: telemetry-service
+  cache:
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=10m
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+pulsehealth:
+  aws:
+    region: ap-southeast-2
+    mock-mode: false
+    dynamodb:
+      table-name: PatientTelemetry
+  device-service:
+    url: http://localhost:8081
