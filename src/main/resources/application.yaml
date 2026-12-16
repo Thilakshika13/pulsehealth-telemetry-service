@@ -14,6 +14,15 @@ management:
       exposure:
         include: health,info,metrics
 
+eureka:
+  client:
+    service-url:
+      defaultZone: http://54.253.88.82:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
 pulsehealth:
   aws:
     region: ap-southeast-2
